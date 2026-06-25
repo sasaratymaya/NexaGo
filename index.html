@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexaGo — Super App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- =================== TOPBAR =================== -->
+<div class="topbar">
+  <div class="topbar-logo">Nexa<span>Go</span></div>
+  <div class="topbar-search" onclick="showToast('Cari apa hari ini?')">
+    <i class="ti ti-search" style="font-size:15px"></i>
+    <span>Cari produk, layanan, dan lebih banyak...</span>
+  </div>
+  <div class="topbar-right">
+    <div class="topbar-icon" onclick="showToast('Kamu punya 3 notifikasi baru')">
+      <i class="ti ti-bell"></i>
+      <div class="notif-dot"></div>
+    </div>
+    <div class="topbar-icon" onclick="showToast('Buka chat dukungan')">
+      <i class="ti ti-message-circle"></i>
+    </div>
+    <div class="topbar-user" onclick="goTo('screen-profile')">
+      <div class="topbar-avatar">👤</div>
+      <div class="topbar-username">Budi Santoso</div>
+    </div>
+  </div>
+</div>
+
+<div class="app-layout">
+
+  <!-- =================== SIDEBAR =================== -->
+  <div class="sidebar">
+    <div class="sidebar-wallet" onclick="goTo('screen-wallet')">
+      <div class="sidebar-wallet-label">NexaPay Saldo</div>
+      <div class="sidebar-wallet-amount" id="saldo-sidebar">Rp 245.800</div>
+      <div class="sidebar-wallet-actions">
+        <button class="sw-btn" onclick="event.stopPropagation();openTopUp()">+ Isi</button>
+        <button class="sw-btn" onclick="event.stopPropagation();showToast('Fitur Transfer segera hadir!')">↑ Transfer</button>
+        <button class="sw-btn" onclick="event.stopPropagation();goTo('screen-wallet')">≡ Riwayat</button>
+      </div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-section-label">Menu Utama</div>
+    <div class="sidebar-item active" id="nav-home" onclick="goTo('screen-home')">
+      <i class="ti ti-home"></i> Beranda
+    </div>
+    <div class="sidebar-item" id="nav-ride" onclick="goTo('screen-ride')">
+      <i class="ti ti-motorbike"></i> NexaRide
+    </div>
+    <div class="sidebar-item" id="nav-food" onclick="goTo('screen-food')">
+      <i class="ti ti-tools-kitchen-2"></i> NexaFood
+    </div>
+    <div class="sidebar-item" id="nav-live" onclick="goTo('screen-live')">
+      <i class="ti ti-player-play"></i> NexaLive
+    </div>
+    <div class="sidebar-item" id="nav-wallet" onclick="goTo('screen-wallet')">
+      <i class="ti ti-wallet"></i> NexaPay
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-section-label">Lainnya</div>
+    <div class="sidebar-item" onclick="showToast('NexaMart — Belanja Cepat!')">
+      <i class="ti ti-shopping-cart"></i> NexaMart
+    </div>
+    <div class="sidebar-item" onclick="showToast('NexaDeliver siap antar paketmu')">
+      <i class="ti ti-package"></i> NexaDeliver
+    </div>
+    <div class="sidebar-item" onclick="showToast('NexaShop — Belanja lebih hemat!')">
+      <i class="ti ti-tag"></i> NexaShop
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-item" id="nav-profile" onclick="goTo('screen-profile')">
+      <i class="ti ti-user"></i> Profil Saya
+    </div>
+    <div class="sidebar-item" onclick="showToast('Bantuan & FAQ')">
+      <i class="ti ti-help-circle"></i> Bantuan
+    </div>
+    <div class="sidebar-item" onclick="showToast('Sampai jumpa lagi! 👋')">
+      <i class="ti ti-logout" style="color:var(--danger)"></i>
+      <span style="color:var(--danger)">Keluar</span>
+    </div>
+  </div>
+
+  <!-- =================== MAIN CONTENT =================== -->
+  <div class="main-content">
+
+    <!-- ==== SCREEN: HOME ==== -->
+    <div class="screen active" id="screen-home">
+      <div class="page-title">Selamat Pagi, Budi! 👋</div>
+      <div class="page-sub">Apa yang ingin kamu lakukan hari ini?</div>
+
+      <div class="home-grid">
+        <div class="home-main">
+          <!-- Promo -->
+          <div class="section-title">
+            Untukmu Hari Ini
+            <span class="section-see-all" onclick="showToast('Semua promo')">Lihat semua</span>
+          </div>
+          <div class="promo-banner-grid">
+            <div class="promo-card-desktop" onclick="showToast('Flash Sale Elektronik — hingga 60%!')">
+              <div class="promo-img-desktop p1">🛍️ Flash Sale Elektronik<br>Diskon hingga 60%</div>
+            </div>
+            <div class="promo-card-desktop" onclick="goTo('screen-food')">
+              <div class="promo-img-desktop p2">🍜 Gratis Ongkir NexaFood<br>Berlaku hari ini!</div>
+            </div>
+            <div class="promo-card-desktop" onclick="goTo('screen-live')">
+              <div class="promo-img-desktop p3">🎬 Konten Trending<br>di NexaLive</div>
+            </div>
+          </div>
+
+          <!-- Services -->
+          <div class="section-title">Layanan Utama</div>
+          <div class="services-grid-desktop" style="background:white;border-radius:18px;padding:16px;box-shadow:0 2px 12px rgba(0,0,0,0.06);margin-bottom:26px;">
+            <div class="service-item" onclick="goTo('screen-ride')">
+              <div class="service-icon si-ride"><i class="ti ti-motorbike"></i></div>
+              <div class="service-label">NexaRide</div>
+            </div>
+            <div class="service-item" onclick="goTo('screen-food')">
+              <div class="service-icon si-food"><i class="ti ti-tools-kitchen-2"></i></div>
+              <div class="service-label">NexaFood</div>
+            </div>
+            <div class="service-item" onclick="showToast('NexaMart — Belanja Cepat!')">
+              <div class="service-icon si-mart"><i class="ti ti-shopping-cart"></i></div>
+              <div class="service-label">NexaMart</div>
+            </div>
+            <div class="service-item" onclick="showToast('NexaDeliver siap antar paketmu')">
+              <div class="service-icon si-deliver"><i class="ti ti-package"></i></div>
+              <div class="service-label">NexaDeliver</div>
+            </div>
+            <div class="service-item" onclick="goTo('screen-wallet')">
+              <div class="service-icon si-pay"><i class="ti ti-wallet"></i></div>
+              <div class="service-label">NexaPay</div>
+            </div>
+            <div class="service-item" onclick="goTo('screen-live')">
+              <div class="service-icon si-live"><i class="ti ti-live-photo"></i></div>
+              <div class="service-label">NexaLive</div>
+            </div>
+            <div class="service-item" onclick="showToast('NexaShop — Belanja lebih hemat!')">
+              <div class="service-icon si-shop"><i class="ti ti-tag"></i></div>
+              <div class="service-label">NexaShop</div>
+            </div>
+            <div class="service-item" onclick="showToast('Semua layanan NexaGo ada di sini')">
+              <div class="service-icon si-more"><i class="ti ti-grid-dots"></i></div>
+              <div class="service-label">Lainnya</div>
+            </div>
+          </div>
+
+          <!-- Recent Transactions -->
+          <div class="section-title">
+            Transaksi Terakhir
+            <span class="section-see-all" onclick="goTo('screen-wallet')">Lihat semua</span>
+          </div>
+          <div class="card-box">
+            <div class="txn-item">
+              <div class="txn-icon si-ride"><i class="ti ti-motorbike"></i></div>
+              <div class="txn-info"><div class="txn-name">NexaRide — Jl. Darmo</div><div class="txn-time">Hari ini, 08:30</div></div>
+              <div class="txn-amount txn-debit">-Rp 12.000</div>
+            </div>
+            <div class="txn-item">
+              <div class="txn-icon si-food"><i class="ti ti-tools-kitchen-2"></i></div>
+              <div class="txn-info"><div class="txn-name">NexaFood — Nasi Goreng</div><div class="txn-time">Kemarin, 12:15</div></div>
+              <div class="txn-amount txn-debit">-Rp 35.000</div>
+            </div>
+            <div class="txn-item">
+              <div class="txn-icon si-pay"><i class="ti ti-wallet"></i></div>
+              <div class="txn-info"><div class="txn-name">Top Up NexaPay</div><div class="txn-time">2 hari lalu, 10:00</div></div>
+              <div class="txn-amount txn-credit">+Rp 100.000</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side panel -->
+        <div class="home-side">
+          <!-- Quick Order Status -->
+          <div class="card-box" style="margin-bottom:16px">
+            <div class="section-title" style="margin-bottom:14px">2 Pesanan Aktif <span style="background:var(--amber);color:white;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;">Aktif</span></div>
+            <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--gray-light)">
+              <div class="txn-icon si-food"><i class="ti ti-tools-kitchen-2"></i></div>
+              <div style="flex:1">
+                <div class="txn-name">NexaFood — Mie Ayam</div>
+                <div class="txn-time" style="color:var(--teal)">🔄 Sedang diproses...</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:10px 0">
+              <div class="txn-icon si-ride"><i class="ti ti-motorbike"></i></div>
+              <div style="flex:1">
+                <div class="txn-name">NexaRide — Jl. Pemuda</div>
+                <div class="txn-time" style="color:var(--success)">✅ Driver OTW — 3 mnt</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Points -->
+          <div class="card-box" style="background:linear-gradient(135deg,#fff8e1,#fff3cd);margin-bottom:16px">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="font-size:36px">⭐</div>
+              <div>
+                <div style="font-size:13px;color:var(--gray);margin-bottom:3px">Poin NexaGold</div>
+                <div style="font-size:26px;font-weight:800;color:var(--slate)">2.400</div>
+                <div style="font-size:11px;color:var(--amber);font-weight:600;margin-top:2px">600 poin lagi ke level Platinum!</div>
+              </div>
+            </div>
+            <button class="btn-primary" style="margin-top:14px;background:var(--amber)" onclick="showToast('Tukarkan poin kamu!')">Tukar Poin Sekarang</button>
+          </div>
+
+          <!-- Quick actions -->
+          <div class="card-box">
+            <div class="section-title" style="margin-bottom:14px">Aksi Cepat</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <button class="btn-primary" style="font-size:12px;padding:12px;margin-top:0" onclick="goTo('screen-ride')">🛵 Pesan Ride</button>
+              <button class="btn-primary" style="font-size:12px;padding:12px;margin-top:0;background:#e67e22" onclick="goTo('screen-food')">🍜 Pesan Makan</button>
+              <button class="btn-primary" style="font-size:12px;padding:12px;margin-top:0;background:#7e57c2" onclick="openTopUp()">💳 Isi Saldo</button>
+              <button class="btn-primary" style="font-size:12px;padding:12px;margin-top:0;background:#27ae60" onclick="showToast('NexaDeliver siap antar!')">📦 Kirim Paket</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==== SCREEN: NEXARIDE ==== -->
+    <div class="screen" id="screen-ride">
+      <div class="page-title">NexaRide</div>
+      <div class="page-sub">Pesan kendaraan ke mana saja dengan mudah</div>
+      <div class="ride-layout">
+        <div class="ride-panel">
+          <div class="panel-title">Tentukan Perjalananmu</div>
+          <div class="input-field">
+            <div class="input-dot dot-blue"></div>
+            <div>
+              <div class="input-sub">Jemput dari sini</div>
+              <div class="input-real">Jl. Raya Darmo, Surabaya</div>
+            </div>
+          </div>
+          <div class="input-field" onclick="showToast('Masukkan tujuan kamu')">
+            <div class="input-dot dot-red"></div>
+            <div class="input-text">Tujuan kamu?</div>
+          </div>
+          <div style="font-size:13px;font-weight:700;color:var(--slate);margin-top:6px">Pilih Kendaraan</div>
+          <div class="vehicle-row">
+            <div class="vehicle-chip selected" onclick="selectVehicle(this,'Motor','Rp 12k')">
+              <div class="vc-icon"><i class="ti ti-motorbike"></i></div>
+              <div class="vc-name">Motor</div>
+              <div class="vc-time">8 mnt</div>
+              <div class="vc-price">Rp 12k</div>
+            </div>
+            <div class="vehicle-chip" onclick="selectVehicle(this,'Mobil','Rp 28k')">
+              <div class="vc-icon"><i class="ti ti-car"></i></div>
+              <div class="vc-name">Mobil</div>
+              <div class="vc-time">10 mnt</div>
+              <div class="vc-price">Rp 28k</div>
+            </div>
+            <div class="vehicle-chip" onclick="selectVehicle(this,'XL','Rp 42k')">
+              <div class="vc-icon"><i class="ti ti-car-suv"></i></div>
+              <div class="vc-name">XL</div>
+              <div class="vc-time">12 mnt</div>
+              <div class="vc-price">Rp 42k</div>
+            </div>
+          </div>
+          <div style="background:var(--gray-bg);border-radius:12px;padding:12px;font-size:12px;color:var(--gray)">
+            💡 <strong style="color:var(--slate)">2 driver</strong> tersedia di sekitar lokasimu sekarang
+          </div>
+          <button class="btn-primary" onclick="bookRide()">Pesan NexaRide — Rp 12.000</button>
+        </div>
+
+        <div class="map-area-desktop">
+          <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+            <rect width="800" height="600" fill="#c8dfe8"/>
+            <rect x="0" y="240" width="800" height="22" fill="#b2ccd6" rx="2"/>
+            <rect x="360" y="0" width="22" height="600" fill="#b2ccd6" rx="2"/>
+            <rect x="0" y="380" width="520" height="14" fill="#b2ccd6" rx="2"/>
+            <rect x="580" y="140" width="220" height="14" fill="#b2ccd6" rx="2"/>
+            <rect x="0" y="240" width="800" height="22" fill="rgba(255,255,255,0.4)"/>
+            <rect x="360" y="0" width="22" height="600" fill="rgba(255,255,255,0.4)"/>
+            <rect x="40" y="50" width="80" height="160" fill="#a8c0cb" rx="6"/>
+            <rect x="150" y="70" width="70" height="140" fill="#a8c0cb" rx="6"/>
+            <rect x="240" y="40" width="90" height="180" fill="#a8c0cb" rx="6"/>
+            <rect x="420" y="50" width="100" height="160" fill="#a8c0cb" rx="6"/>
+            <rect x="550" y="60" width="75" height="150" fill="#a8c0cb" rx="6"/>
+            <rect x="660" y="45" width="90" height="170" fill="#a8c0cb" rx="6"/>
+            <rect x="40" y="300" width="80" height="150" fill="#a8c0cb" rx="6"/>
+            <rect x="150" y="310" width="65" height="140" fill="#a8c0cb" rx="6"/>
+            <rect x="240" y="295" width="90" height="150" fill="#a8c0cb" rx="6"/>
+            <rect x="420" y="300" width="110" height="150" fill="#a8c0cb" rx="6"/>
+            <rect x="560" y="305" width="80" height="140" fill="#a8c0cb" rx="6"/>
+            <rect x="660" y="295" width="90" height="150" fill="#a8c0cb" rx="6"/>
+          </svg>
+          <div class="map-pin"></div>
+          <div class="driver-dot" style="top:35%;left:25%"><i class="ti ti-motorbike" style="font-size:15px"></i></div>
+          <div class="driver-dot" style="top:20%;left:58%;background:var(--teal)"><i class="ti ti-motorbike" style="font-size:15px"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==== SCREEN: NEXAFOOD ==== -->
+    <div class="screen" id="screen-food">
+      <div class="page-title">NexaFood</div>
+      <div class="page-sub">Pesan makanan favoritmu, diantar cepat!</div>
+      <div class="food-top-bar" id="foodCats">
+        <div class="cat-pill active" onclick="setFoodCat(this)">Semua</div>
+        <div class="cat-pill" onclick="setFoodCat(this)">Nasi</div>
+        <div class="cat-pill" onclick="setFoodCat(this)">Mie</div>
+        <div class="cat-pill" onclick="setFoodCat(this)">Soto</div>
+        <div class="cat-pill" onclick="setFoodCat(this)">Minuman</div>
+        <div class="cat-pill" onclick="setFoodCat(this)">Snack</div>
+        <div class="cat-pill" onclick="setFoodCat(this)">Dessert</div>
+      </div>
+      <div class="restaurant-grid">
+        <div class="resto-card" onclick="orderFood('Warung Mak Sari','Rp 35.000')">
+          <div class="resto-thumb" style="background:linear-gradient(135deg,#fff3e0,#ffe0b2)">🍛</div>
+          <div class="resto-info">
+            <div class="resto-name">Warung Mak Sari</div>
+            <div class="resto-meta">
+              <div class="resto-rating">⭐ 4.8</div>
+              <div class="resto-time">🕐 15–20 mnt</div>
+              <div class="resto-promo">Gratis Ongkir</div>
+            </div>
+          </div>
+        </div>
+        <div class="resto-card" onclick="orderFood('Mie Ayam Pak Budi','Rp 18.000')">
+          <div class="resto-thumb" style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9)">🍜</div>
+          <div class="resto-info">
+            <div class="resto-name">Mie Ayam Pak Budi</div>
+            <div class="resto-meta">
+              <div class="resto-rating">⭐ 4.6</div>
+              <div class="resto-time">🕐 10–15 mnt</div>
+              <div class="resto-promo">Diskon 15%</div>
+            </div>
+          </div>
+        </div>
+        <div class="resto-card" onclick="orderFood('Soto Lamongan Asli','Rp 28.000')">
+          <div class="resto-thumb" style="background:linear-gradient(135deg,#e0f4f6,#b2dfdb)">🥣</div>
+          <div class="resto-info">
+            <div class="resto-name">Soto Lamongan Asli</div>
+            <div class="resto-meta">
+              <div class="resto-rating">⭐ 4.9</div>
+              <div class="resto-time">🕐 20–25 mnt</div>
+              <div class="resto-promo">Best Seller</div>
+            </div>
+          </div>
+        </div>
+        <div class="resto-card" onclick="orderFood('Es Krim Nona','Rp 22.000')">
+          <div class="resto-thumb" style="background:linear-gradient(135deg,#fce4ec,#f8bbd0)">🍦</div>
+          <div class="resto-info">
+            <div class="resto-name">Es Krim Nona</div>
+            <div class="resto-meta">
+              <div class="resto-rating">⭐ 4.7</div>
+              <div class="resto-time">🕐 12–18 mnt</div>
+              <div class="resto-promo">Gratis Ongkir</div>
+            </div>
+          </div>
+        </div>
+        <div class="resto-card" onclick="orderFood('Nasi Goreng Spesial','Rp 30.000')">
+          <div class="resto-thumb" style="background:linear-gradient(135deg,#fff8e1,#ffe082)">🍳</div>
+          <div class="resto-info">
+            <div class="resto-name">Nasi Goreng Spesial</div>
+            <div class="resto-meta">
+              <div class="resto-rating">⭐ 4.8</div>
+              <div class="resto-time">🕐 10–18 mnt</div>
+              <div class="resto-promo">Promo Malam</div>
+            </div>
+          </div>
+        </div>
+        <div class="resto-card" onclick="orderFood('Bakso Malang Bu Tini','Rp 25.000')">
+          <div class="resto-thumb" style="background:linear-gradient(135deg,#f3e5f5,#ce93d8)">🍡</div>
+          <div class="resto-info">
+            <div class="resto-name">Bakso Malang Bu Tini</div>
+            <div class="resto-meta">
+              <div class="resto-rating">⭐ 4.5</div>
+              <div class="resto-time">🕐 15–22 mnt</div>
+              <div class="resto-promo">Baru!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==== SCREEN: NEXALIVE ==== -->
+    <div class="screen" id="screen-live">
+      <div class="page-title">NexaLive</div>
+      <div class="page-sub">Konten & belanja live stream terbaik untukmu</div>
+      <div class="live-layout">
+        <div>
+          <div class="video-panel">
+            <div class="video-thumb">▶</div>
+            <div class="nl-tabs-desktop">
+              <div class="nl-tab active" onclick="setLiveTab(this)">Untukmu</div>
+              <div class="nl-tab" onclick="setLiveTab(this)">Mengikuti</div>
+              <div class="nl-tab" onclick="setLiveTab(this)">Live</div>
+            </div>
+            <div class="feed-ctrl" onclick="showToast('Kelola preferensi feed kamu')">
+              <i class="ti ti-adjustments-horizontal" style="font-size:13px"></i>
+              Kelola Feed
+            </div>
+            <div class="video-overlay">
+              <div class="video-info">
+                <div class="video-avatar">👩</div>
+                <div class="video-desc">
+                  <div class="video-channel">Siti Gadis Cantik</div>
+                  <div class="video-views">24.5K viewers live</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="like-btn" id="likeBtn" onclick="toggleLike()"><i id="likeIcon" class="ti ti-heart-filled"></i> <span id="likeCount">24.5K</span></button>
+            <button class="like-btn" onclick="showToast('💬 Kirim komentar')"><i class="ti ti-message-circle"></i> Komentar</button>
+            <button class="like-btn" onclick="showToast('📤 Share NexaLive')"><i class="ti ti-share-3"></i> Share</button>
+          </div>
+        </div>
+        <div class="sidebar-live">
+          <div class="live-card">
+            <div class="live-badge">LIVE</div>
+            <div class="live-creator">Gadis Cantik TV</div>
+            <div class="live-viewers">24.5K viewers</div>
+          </div>
+          <div class="live-card" onclick="setLiveTab(this)">
+            <div class="live-badge">LIVE</div>
+            <div class="live-creator">FasyaDev Studio</div>
+            <div class="live-viewers">12.3K viewers</div>
+          </div>
+          <div class="live-card">
+            <div class="live-creator">Live Streaming Promo</div>
+            <div class="live-viewers">8.9K viewers</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==== SCREEN: WALLET ==== -->
+    <div class="screen" id="screen-wallet">
+      <div class="page-title">NexaPay Dompetku</div>
+      <div class="page-sub">Kelola saldo dan riwayat transaksi</div>
+      <div class="wallet-grid">
+        <div class="wallet-main">
+          <div class="balance-card">
+            <div class="bc-label">Saldo NexaPay</div>
+            <div class="bc-amount" id="wallet-amount">Rp 245.800</div>
+            <div class="bc-actions">
+              <button class="bc-btn" onclick="openTopUp()">+ Isi Saldo</button>
+              <button class="bc-btn" onclick="showToast('Fitur Transfer segera hadir!')">↑ Transfer</button>
+              <button class="bc-btn" onclick="showToast('Tarik ke Rekening')">⬇ Tarik</button>
+            </div>
+          </div>
+
+          <div class="payment-methods">
+            <div class="pm-title">Riwayat Transaksi</div>
+            <div class="txn-item" style="padding:14px 0">
+              <div class="txn-icon si-ride"><i class="ti ti-motorbike"></i></div>
+              <div class="txn-info"><div class="txn-name">NexaRide — Jl. Darmo</div><div class="txn-time">Hari ini, 08:30</div></div>
+              <div class="txn-amount txn-debit">-Rp 12.000</div>
+            </div>
+            <div class="txn-item" style="padding:14px 0">
+              <div class="txn-icon si-food"><i class="ti ti-tools-kitchen-2"></i></div>
+              <div class="txn-info"><div class="txn-name">NexaFood — Nasi Goreng</div><div class="txn-time">Kemarin, 12:15</div></div>
+              <div class="txn-amount txn-debit">-Rp 35.000</div>
+            </div>
+            <div class="txn-item" style="padding:14px 0">
+              <div class="txn-icon si-shop"><i class="ti ti-tag"></i></div>
+              <div class="txn-info"><div class="txn-name">NexaShop — Tas Navy</div><div class="txn-time">3 hari lalu, 16:40</div></div>
+              <div class="txn-amount txn-debit">-Rp 189.000</div>
+            </div>
+            <div class="txn-item" style="padding:14px 0">
+              <div class="txn-icon si-mart"><i class="ti ti-shopping-cart"></i></div>
+              <div class="txn-info"><div class="txn-name">NexaMart — Sembako</div><div class="txn-time">4 hari lalu, 09:10</div></div>
+              <div class="txn-amount txn-debit">-Rp 67.500</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wallet-side">
+          <div class="card-box">
+            <div class="pm-title" style="margin-bottom:14px">Metode Pembayaran</div>
+            <div class="pay-method" onclick="showToast('BCA Virtual Account — Aktif')">
+              <div class="pay-icon" style="background:#e3f2fd;color:#1565c0">🏦</div>
+              <div class="pay-name">BCA Virtual Account</div>
+              <i class="ti ti-check pay-check"></i>
+            </div>
+            <div class="pay-method" onclick="showToast('Mandiri Virtual Account — Aktif')">
+              <div class="pay-icon" style="background:#fff3e0;color:#e65100">🏦</div>
+              <div class="pay-name">Mandiri Virtual Account</div>
+            </div>
+            <div class="pay-method" onclick="showToast('DANA — Aktif')">
+              <div class="pay-icon" style="background:#e3f2fd;color:#0078ff">💳</div>
+              <div class="pay-name">DANA</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==== SCREEN: PROFILE ==== -->
+    <div class="screen" id="screen-profile">
+      <div class="page-title">Profil Saya</div>
+      <div class="page-sub">Kelola akun dan preferensi kamu</div>
+      <div class="profile-layout">
+        <div>
+          <div class="profile-card" style="margin-bottom:16px">
+            <div class="profile-avatar">👤</div>
+            <div class="profile-name">Budi Santoso</div>
+            <div class="profile-level">⭐ NexaGold Member</div>
+            <div class="profile-id">ID: NGO-28471930</div>
+            <div class="profile-stats">
+              <div class="stat-item"><div class="stat-val">142</div><div class="stat-lbl">Perjalanan</div></div>
+              <div class="stat-item"><div class="stat-val">87</div><div class="stat-lbl">Pesanan</div></div>
+              <div class="stat-item"><div class="stat-val">2.4K</div><div class="stat-lbl">Poin</div></div>
+              <div class="stat-item"><div class="stat-val">4.9</div><div class="stat-lbl">Rating</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="menu-section">
+            <div class="menu-item" onclick="showToast('Kelola informasi akun')">
+              <i class="ti ti-user menu-icon"></i>
+              <div class="menu-text">Informasi Akun</div>
+              <i class="ti ti-chevron-right menu-arrow"></i>
+            </div>
+            <div class="menu-item" onclick="goTo('screen-wallet')">
+              <i class="ti ti-wallet menu-icon"></i>
+              <div class="menu-text">NexaPay & Pembayaran</div>
+              <div class="menu-badge">Baru</div>
+              <i class="ti ti-chevron-right menu-arrow"></i>
+            </div>
+            <div class="menu-item" onclick="showToast('Lihat semua pesananmu')">
+              <i class="ti ti-receipt menu-icon"></i>
+              <div class="menu-text">Riwayat Pesanan</div>
+              <i class="ti ti-chevron-right menu-arrow"></i>
+            </div>
+            <div class="menu-item" onclick="showToast('Poin & reward kamu')">
+              <i class="ti ti-star menu-icon"></i>
+              <div class="menu-text">Poin & Reward</div>
+              <div class="menu-badge" style="background:var(--amber)">2.4K</div>
+              <i class="ti ti-chevron-right menu-arrow"></i>
+            </div>
+          </div>
+          <div class="menu-section">
+            <div class="menu-item" onclick="showToast('Atur notifikasi')">
+              <i class="ti ti-bell menu-icon"></i>
+              <div class="menu-text">Notifikasi</div>
+              <i class="ti ti-chevron-right menu-arrow"></i>
+            </div>
+            <div class="menu-item" onclick="showToast('Pusat bantuan')">
+              <i class="ti ti-help-circle menu-icon"></i>
+              <div class="menu-text">Bantuan & FAQ</div>
+              <i class="ti ti-chevron-right menu-arrow"></i>
+            </div>
+            <div class="menu-item" onclick="showToast('Tentang NexaGo')">
+              <i class="ti ti-info-circle menu-icon"></i>
+              <div class="menu-text">Tentang NexaGo</div>
+              <i class="ti ti-chevron-right menu-arrow"></i>
+            </div>
+          </div>
+          <div class="menu-section">
+            <div class="menu-item" onclick="showToast('Sampai jumpa lagi! 👋')">
+              <i class="ti ti-logout menu-icon" style="color:var(--danger)"></i>
+              <div class="menu-text" style="color:var(--danger)">Keluar</div>
+              <i class="ti ti-chevron-right menu-arrow"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end main-content -->
+</div><!-- end app-layout -->
+
+<!-- =================== MODAL: TOP UP =================== -->
+<div class="modal-overlay" id="topupModal" onclick="closeModal('topupModal')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-close" onclick="closeModal('topupModal')"><i class="ti ti-x"></i></div>
+    <div class="modal-title">Isi Saldo NexaPay</div>
+    <div class="modal-sub">Pilih nominal top up</div>
+    <div class="topup-grid">
+      <div class="vehicle-chip" onclick="selectTopUp(this,50000)">
+        <div style="font-size:15px;font-weight:700;color:var(--slate)">Rp 50.000</div>
+      </div>
+      <div class="vehicle-chip" onclick="selectTopUp(this,100000)">
+        <div style="font-size:15px;font-weight:700;color:var(--slate)">Rp 100.000</div>
+      </div>
+      <div class="vehicle-chip selected" onclick="selectTopUp(this,200000)">
+        <div style="font-size:15px;font-weight:700;color:var(--slate)">Rp 200.000</div>
+      </div>
+      <div class="vehicle-chip" onclick="selectTopUp(this,500000)">
+        <div style="font-size:15px;font-weight:700;color:var(--slate)">Rp 500.000</div>
+      </div>
+    </div>
+    <div style="font-size:13px;font-weight:700;color:var(--slate);margin-bottom:10px">Metode Pembayaran</div>
+    <div class="pay-method" onclick="showToast('Bayar via BCA Virtual Account')">
+      <div class="pay-icon" style="background:#e3f2fd;color:#1565c0">🏦</div>
+      <div class="pay-name">BCA Virtual Account</div>
+      <i class="ti ti-check pay-check"></i>
+    </div>
+    <div class="pay-method" onclick="showToast('Bayar via Mandiri')">
+      <div class="pay-icon" style="background:#fff3e0;color:#e65100">🏦</div>
+      <div class="pay-name">Mandiri Virtual Account</div>
+    </div>
+    <div class="pay-method" onclick="showToast('Bayar via DANA')">
+      <div class="pay-icon" style="background:#e3f2fd;color:#0078ff">💳</div>
+      <div class="pay-name">DANA</div>
+    </div>
+    <button class="btn-primary" onclick="doTopUp()" id="topupBtn">Top Up Rp 200.000</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
